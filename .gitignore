@@ -94,3 +94,6 @@ remotion-composer/public/demo-props/caption-burn-*
 
 venv/
 .venv/
+
+# yt-dlp browser-session cookies for video_downloader (never commit these)
+/cookies.txt
