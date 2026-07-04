@@ -56,13 +56,17 @@ def check_scene_variation(scenes: list[dict[str, Any]]) -> dict[str, Any]:
             suggestions.append("Mix wide establishing shots with close-ups for visual rhythm.")
 
     # --- Check 2: Consecutive same-size shots ---
-    consecutive_same = 0
+    longest_same_size_run = 1
+    current_same_size_run = 1
     for i in range(1, len(shot_sizes)):
         if shot_sizes[i] == shot_sizes[i-1] and shot_sizes[i] != "unspecified":
-            consecutive_same += 1
-    if consecutive_same >= 3:
+            current_same_size_run += 1
+            longest_same_size_run = max(longest_same_size_run, current_same_size_run)
+        else:
+            current_same_size_run = 1
+    if longest_same_size_run >= 3:
         violations.append(
-            f"{consecutive_same} consecutive same-size shots. "
+            f"{longest_same_size_run} consecutive same-size shots. "
             f"Vary shot sizes between scenes for editorial rhythm."
         )
 
